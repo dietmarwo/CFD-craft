@@ -708,9 +708,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: dietmarwo/optimization-jobs
-          # optimization-run 0.5.0 (main after #50): the revision
-          # the adapter's job API pin names, tested here.
-          ref: ded566f6505efedbf3f2b55fac67e3ae79474616
+          # optimization-run 0.6.0 (the head of optimization-jobs #53): the
+          # revision the adapter's job API pin names, tested here.
+          ref: f6719228f9f6e6f1784ddbdaf492651af97be9a3
           path: optimization-jobs
       - uses: dtolnay/rust-toolchain@stable
       - uses: actions/setup-python@v7

@@ -17,11 +17,11 @@ cargo build --release --locked --manifest-path integrations/fcmaes-cfd-worker/Ca
 python -m pip install -r requirements-validation.txt
 ```
 
-The worker pins its two dependencies to exact revisions: fcmaes-rust `2960f434da30b7da80db8cbcea1fd3c2e0e2792e` (main after release 0.5.0, the merge that moves its own optimization-jobs pin there; its job crates are 0.5.0) and the optimization-jobs job API `ded566f6505efedbf3f2b55fac67e3ae79474616` (main after its 0.5.0 release, with command progress files; its job crates are 0.5.0 and its job API files equal those of the release). Build `optimization-run` from that same optimization-jobs revision, next to the checkout, as the CI job `runner-integration` does:
+The worker pins its two dependencies to exact revisions: fcmaes-rust `0948cd00b24204fd16f1816b0467eef409231789` (after release 0.6.0, the commit of fcmaes-rust #97 that moves its own optimization-jobs pin there; its fcmaes crates are 0.6.0) and the optimization-jobs job API `f6719228f9f6e6f1784ddbdaf492651af97be9a3` (the head of optimization-jobs #53, after its 0.6.0 release; its job crates are 0.6.0, and the worker SDK, job envelope and result contract are those of 0.5.0, with command progress files). Build `optimization-run` from that same optimization-jobs revision, next to the checkout, as the CI job `runner-integration` does:
 
 ```sh
 git clone https://github.com/dietmarwo/optimization-jobs ../optimization-jobs
-git -C ../optimization-jobs checkout ded566f6505efedbf3f2b55fac67e3ae79474616
+git -C ../optimization-jobs checkout f6719228f9f6e6f1784ddbdaf492651af97be9a3
 cargo build --release --locked --manifest-path ../optimization-jobs/Cargo.toml -p optimization-runner
 ```
 
